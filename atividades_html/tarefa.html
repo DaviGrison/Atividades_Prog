@@ -1,0 +1,271 @@
+<!DOCTYPEhtml>
+<htmllang="pt-BR">
+<head>
+    <metacharset="UTF-8">
+    <metaname="viewport"content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas</title>
+
+    <style>
+
+        body{
+            font-family: Comic Sans MS;
+            background-color: #5e1111;
+            display: flex;
+            justify-content: center;
+            margin-top: 100px;
+        }
+
+        .container{
+            background-color: rgb(255, 196, 141);
+            padding: 25px;
+            border-radius: 15px;
+            width: 400px;
+            box-shadow: 0px0px10pxrgba(0,0,0,0.2);
+
+
+        }
+
+        h1{
+            text-align: center;
+        }
+
+        .area-input{
+            display: flex;
+            gap: 10px;
+        }
+
+        input{
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1pxsolidgray;
+        }
+
+        button{
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-adicionar{
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        ul{
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li{
+            background-color: #e9e9e9;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 10px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .concluida{
+            text-decoration: line-through;
+            color: gray;
+            background-color: #cfcfcf;
+        }
+
+        .botoes{
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-concluir{
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .btn-remover{
+            background-color: #f44336;
+            color: white;
+        }
+
+        #contador{
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <divclass="container">
+
+        <h1>Lista de Tarefas</h1>
+
+        <divclass="area-input">
+
+            <inputtype="text"id="tarefa"placeholder="Digite uma tarefa">
+
+            <buttonclass="btn-adicionar"onclick="adicionarTarefa()">
+                Adicionar
+            </button>
+
+        </div>
+
+        <ulid="lista"></ul>
+
+        <pid="contador">
+            Tarefas pendentes: 0
+        </p>
+
+    </div>
+
+    <script>
+
+        lettarefas = [];
+
+        carregarTarefas();
+
+        functionadicionarTarefa(){
+
+            letinput = document.getElementById("tarefa");
+
+            lettexto = input.value.trim();
+
+            if(texto == ""){
+                alert("Digite uma tarefa!");
+                return;
+            }
+
+            lettarefa = {
+                texto:texto,
+                concluida:false
+            };
+
+            tarefas.push(tarefa);
+
+            salvarTarefas();
+
+            mostrarTarefas();
+
+            input.value = "";
+
+        }
+
+        functionmostrarTarefas(){
+
+            letlista = document.getElementById("lista");
+
+            lista.innerHTML = "";
+
+            tarefas.forEach((tarefa, indice) => {
+
+                letitem = document.createElement("li");
+
+                if(tarefa.concluida){
+                    item.classList.add("concluida");
+                }
+
+                lettexto = document.createElement("span");
+                texto.innerHTML = tarefa.texto;
+
+                letdivBotoes = document.createElement("div");
+                divBotoes.classList.add("botoes");
+
+                letbtnConcluir =
+                document.createElement("button");
+
+                btnConcluir.innerHTML = "✔";
+
+                btnConcluir.classList.add("btn-concluir");
+
+                btnConcluir.onclick = function(){
+
+                    tarefas[indice].concluida =
+                    !tarefas[indice].concluida;
+
+                    salvarTarefas();
+
+                    mostrarTarefas();
+
+                };
+
+                letbtnRemover =
+                document.createElement("button");
+
+                btnRemover.innerHTML = "X";
+
+                btnRemover.classList.add("btn-remover");
+
+                btnRemover.onclick = function(){
+
+                    tarefas.splice(indice, 1);
+
+                    salvarTarefas();
+
+                    mostrarTarefas();
+
+                };
+
+                divBotoes.appendChild(btnConcluir);
+
+                divBotoes.appendChild(btnRemover);
+
+                item.appendChild(texto);
+
+                item.appendChild(divBotoes);
+
+                lista.appendChild(item);
+
+            });
+
+            atualizarContador();
+
+        }
+
+        functionatualizarContador(){
+
+            letpendentes =
+            tarefas.filter(tarefa=>
+            !tarefa.concluida).length;
+
+            document.getElementById("contador")
+            .innerHTML =
+            "Tarefas pendentes: " + pendentes;
+
+        }
+
+        functionsalvarTarefas(){
+
+            localStorage.setItem(
+                "tarefas",
+                JSON.stringify(tarefas)
+            );
+
+        }
+
+        functioncarregarTarefas(){
+
+            lettarefasSalvas =
+            localStorage.getItem("tarefas");
+
+            if(tarefasSalvas){
+
+                tarefas =
+                JSON.parse(tarefasSalvas);
+
+            }
+
+            mostrarTarefas();
+
+        }
+
+    </script>
+
+</body>
+</html>

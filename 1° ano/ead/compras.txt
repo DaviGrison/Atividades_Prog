@@ -1,0 +1,16 @@
+
+----------------------------------------
+Davi
+Valor total: 50.0
+Opção de pagamento: 2
+Valor final: 46.5
+----------------------------------------
+João
+Valor total: 650.0
+Opção de pagamento: 1
+Valor final: 585.0
+----------------------------------------
+Gobbi
+Valor total: 1945.0
+Opção de pagamento: 4
+Valor final: 1925.55

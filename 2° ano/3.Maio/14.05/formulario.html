@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #1124f7;
+      font-family: sans-serif;
+    }
+    .card {
+      background: #7da2ff;
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+      width: 100%;
+      max-width: 420px;
+    }
+    h2 { margin: 0 0 1.5rem; 
+        font-size: 1.25rem; 
+        text-align: center;
+    }
+    .campo { 
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 12px;
+    }
+    input {
+      padding: 0.5rem 0.75rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    input:focus { outline: none; border-color: #555; }
+    .erro { font-size: 13px; color: #c0392b; display: none; }
+    button {
+      width: 100%;
+      padding: 0.6rem;
+      font-size: 1rem;
+      border: 1px solid #aaa;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+    button:hover { background: #f5f5f5; }
+    #sucesso { display: none; color: #000000; text-align: center; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Cadastro</h2>
+
+    <div class="campo">
+      <input type="text" id="nome" placeholder="Nome" />
+      <span class="erro" id="erro-nome"></span>
+    </div>
+
+    <div class="campo">
+      <input type="email" id="email" placeholder="Email" />
+      <span class="erro" id="erro-email"></span>
+    </div>
+
+    <div class="campo">
+      <input type="password" id="senha" placeholder="Senha" />
+      <span class="erro" id="erro-senha"></span>
+    </div>
+
+    <div class="campo">
+      <input type="password" id="confirmacao" placeholder="Confirme sua senha" />
+      <span class="erro" id="erro-confirmacao"></span>
+    </div>
+
+    <button id="btn-cadastrar">Cadastrar</button>
+    <div id="sucesso">✓ Cadastro realizado com sucesso!</div>
+  </div>
+
+  <script>
+    document.getElementById('btn-cadastrar').addEventListener('click', function() {
+      var nome        = document.getElementById('nome');
+      var email       = document.getElementById('email');
+      var senha       = document.getElementById('senha');
+      var confirmacao = document.getElementById('confirmacao');
+
+      var erroNome        = document.getElementById('erro-nome');
+      var erroEmail       = document.getElementById('erro-email');
+      var erroSenha       = document.getElementById('erro-senha');
+      var erroConfirmacao = document.getElementById('erro-confirmacao');
+      var sucesso         = document.getElementById('sucesso');
+
+      var valido = true;
+
+      [erroNome, erroEmail, erroSenha, erroConfirmacao].forEach(function(el) {
+        el.style.display = 'none';
+        el.textContent = '';
+      });
+      [nome, email, senha, confirmacao].forEach(function(el) {
+        el.style.border = '';
+      });
+      sucesso.style.display = 'none';
+
+      if (nome.value.trim() === '') {
+        erroNome.textContent = 'O nome é obrigatório.';
+        erroNome.style.display = 'block';
+        nome.style.border = '1px solid #c0392b';
+        valido = false;
+      }
+
+      if (email.value.trim() === '') {
+        erroEmail.textContent = 'O e-mail é obrigatório.';
+        erroEmail.style.display = 'block';
+        email.style.border = '1px solid #c0392b';
+        valido = false;
+      } else if (!email.value.includes('@')) {
+        erroEmail.textContent = 'O e-mail deve conter "@".';
+        erroEmail.style.display = 'block';
+        email.style.border = '1px solid #c0392b';
+        valido = false;
+      }
+
+      if (senha.value.trim() === '') {
+        erroSenha.textContent = 'A senha é obrigatória.';
+        erroSenha.style.display = 'block';
+        senha.style.border = '1px solid #c0392b';
+        valido = false;
+      }
+
+      if (confirmacao.value.trim() === '') {
+        erroConfirmacao.textContent = 'A confirmação de senha é obrigatória.';
+        erroConfirmacao.style.display = 'block';
+        confirmacao.style.border = '1px solid #c0392b';
+        valido = false;
+      } else if (senha.value !== confirmacao.value) {
+        erroConfirmacao.textContent = 'As senhas não coincidem.';
+        erroConfirmacao.style.display = 'block';
+        confirmacao.style.border = '1px solid #c0392b';
+        valido = false;
+      }
+
+      if (valido) {
+        sucesso.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

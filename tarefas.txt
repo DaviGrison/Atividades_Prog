@@ -1,0 +1,2 @@
+Ler um livro,Trabalho,Média,06/07/2026
+Estudar para Python,Escolar,Urgente,03/07/2026

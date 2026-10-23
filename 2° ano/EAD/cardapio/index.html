@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cardápio</title>
+<style>
+  
+</style>
+</head>
+<body>
+  <h1>🍔 Cardápio</h1>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Lanche</th><th>Preço</th><th>Categoria</th>
+      </tr>
+    </thead>
+    <tbody id="corpo"></tbody>
+  </table>
+
+  <script>
+    async function carregarCardapio() {
+      const resposta = await fetch("/lanches");
+      const lista    = await resposta.json();
+
+      const corpo = document.getElementById("corpo");
+      lista.forEach(lanche => {
+        corpo.innerHTML += `<tr>
+          <td>${lanche.nome}</td>
+          <td>${lanche.preco}</td>
+          <td>${lanche.categoria}</td>
+        </tr>`;
+      });
+    }
+
+    carregarCardapio();
+  </script>
+</body>
+</html>

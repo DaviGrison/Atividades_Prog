@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lista de Tarefas</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Comic Sans MS", cursive, sans-serif;
+    }
+
+    body {
+        background-color: rgb(35, 67, 35); 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        background-color: rgb(255, 255, 255);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        width: 400px;
+        text-align: center;
+    }
+
+    h1 {
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #333;
+        background-color: #86f77c;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px;
+        border: 2px solid #d0d0d0;
+        border-radius: 12px;
+        font-size: 16px;
+        margin-bottom: 20px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        border-color: #6bbcff;
+        box-shadow: 0 0 8px rgba(107,188,255,0.4);
+    }
+
+    .botoes {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    button {
+        flex: 1;
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: bold;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .adicionar {
+        background-color: #28a745;
+    }
+
+    .adicionar:hover {
+        background-color: #218838;
+        transform: scale(1.05);
+    }
+
+    .limpar {
+        background-color: #dc3545;
+    }
+
+    .limpar:hover {
+        background-color: #c82333;
+        transform: scale(1.05);
+    }
+</style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Lista de Tarefas</h1>
+
+        <input type="text" placeholder="Digite uma tarefa">
+
+        <div class="botoes">
+            <button class="adicionar" onclick="adicionarTarefa()">Adicionar</button>
+            <button class="limpar" onclick="limparTarefa()">Limpar Lista</button>
+        </div>
+    </div>
+</body>
+</html>
+

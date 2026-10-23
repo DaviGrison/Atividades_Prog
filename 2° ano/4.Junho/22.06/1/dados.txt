@@ -1,0 +1,4 @@
+oi
+gosma
+C:\Users\davim\AppData\Local\Microsoft\WindowsApps\python3.11.exe "c:/Users/davim/OneDrive/Documents/prog_2/2° ano/4.Junho/22.06/2/2.py"
+C:\Users\davim\AppData\Local\Microsoft\WindowsApps\python3.11.exe "c:/Users/davim/OneDrive/Documents/prog_2/2° ano/4.Junho/22.06/2/2.py"

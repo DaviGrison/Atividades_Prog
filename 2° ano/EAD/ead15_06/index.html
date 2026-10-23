@@ -1,0 +1,20 @@
+<tbody id="corpo"></tbody>
+
+<script>
+  async function carregarLivros() {
+
+    const resposta = await fetch("/livros");
+    const lista    = await resposta.json();
+
+    const corpo = document.getElementById("corpo");
+    lista.forEach(livro => {
+      corpo.innerHTML += `<tr>
+        <td>${livro.titulo}</td>
+        <td>${livro.autor}</td>
+        <td>${livro.ano}</td>
+      </tr>`;
+    });
+  }
+
+        carregarLivros();
+</script>

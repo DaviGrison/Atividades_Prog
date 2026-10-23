@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Locadora de Filmes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg:        #0d0d0f;
+      --surface:   #16161a;
+      --border:    #2a2a32;
+      --accent:    #e8b04b;
+      --accent-dim:#7a5b20;
+      --text:      #e2e2e8;
+      --muted:     #7a7a8c;
+      --row-hover: #1e1e25;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.95rem;
+      min-height: 100vh;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    /* ── Header ── */
+    header {
+      max-width: 860px;
+      margin: 0 auto 2.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    header span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ── Wrapper ── */
+    .table-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    /* ── Table ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead tr {
+      background: #0d0d0f;
+      border-bottom: 1px solid var(--border);
+    }
+
+    thead th {
+      padding: 0.85rem 1.25rem;
+      text-align: left;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--row-hover);
+    }
+
+    tbody td {
+      padding: 1rem 1.25rem;
+      color: var(--text);
+      vertical-align: middle;
+    }
+
+    /* Título em destaque */
+    tbody td:first-child {
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* Badge de gênero */
+    .badge {
+      display: inline-block;
+      padding: 0.2em 0.65em;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: #222230;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      letter-spacing: 0.03em;
+    }
+
+    /* Ano */
+    .ano {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Nota com estrela */
+    .nota {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nota svg {
+      flex-shrink: 0;
+    }
+
+    /* ── Estado vazio / carregando ── */
+    .estado {
+      padding: 3rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── Responsivo ── */
+    @media (max-width: 540px) {
+      thead th:nth-child(3),
+      tbody td:nth-child(3) { display: none; }
+
+      thead th, tbody td { padding: 0.85rem 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Locadora</h1>
+    <span>catálogo de filmes</span>
+  </header>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Gênero</th>
+          <th>Ano</th>
+          <th>Nota</th>
+        </tr>
+      </thead>
+      <tbody id="corpo">
+        <tr>
+          <td colspan="4" class="estado">Carregando filmes…</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const STAR_SVG = `
+      <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor">
+        <path d="M10 1l2.39 4.84L18 6.76l-4 3.9.94 5.5L10 13.77l-4.94 2.39.94-5.5-4-3.9 5.61-.92z"/>
+      </svg>`;
+
+    async function carregarCardapio() {
+      const corpo = document.getElementById("corpo");
+
+      try {
+        const resposta = await fetch("/filmes");
+        const lista    = await resposta.json();
+
+        if (!lista.length) {
+          corpo.innerHTML = `<tr><td colspan="4" class="estado">Nenhum filme encontrado.</td></tr>`;
+          return;
+        }
+
+        corpo.innerHTML = lista.map(f => `
+          <tr>
+            <td>${f.titulo}</td>
+            <td><span class="badge">${f.genero}</span></td>
+            <td class="ano">${f.ano}</td>
+            <td>
+              <span class="nota">
+                ${STAR_SVG}
+                ${parseFloat(f.nota).toFixed(1)}
+              </span>
+            </td>
+          </tr>
+        `).join("");
+
+      } catch (err) {
+        corpo.innerHTML = `<tr><td colspan="4" class="estado">Erro ao carregar os filmes.</td></tr>`;
+        console.error(err);
+      }
+    }
+
+    carregarCardapio();
+  </script>
+</body>
+</html>

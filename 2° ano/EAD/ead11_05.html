@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lista de Tarefas</title>
+<style>
+  * { font-family: 'Comic Sans MS', 'Comic Sans', cursive; }
+  body {
+        background-color: rgb(189, 106, 68); 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+  .caixa {
+    max-width: 360px;
+    margin: 2rem auto;
+    background: rgb(255, 255, 255);
+    border: 2px solid #ccc;
+    border-radius: 12px;
+    padding: 2rem 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .titulo {
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    margin: 0 0 0.5rem;
+  }
+  .caixa input {
+    font-family: 'Comic Sans MS', 'Comic Sans', cursive;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    font-size: 15px;
+    border: 1.5px solid #aaa;
+    border-radius: 8px;
+    background: #f9f9f9;
+    outline: none;
+  }
+  .caixa input:focus {
+    border-color: #888;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+  }
+  .btn {
+    font-family: 'Comic Sans MS', 'Comic Sans', cursive;
+    background: #2d8a2d;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+  .btn:hover { background: #236b23; }
+</style>
+
+<div class="caixa">
+  <h2 class="titulo">Calculadora</h2>
+  <input type="number" placeholder="Escreva seu número" id="num1" />
+  <input type="number" placeholder="Escreva seu número" id="num2" />
+  <button class="btn" onclick="calcular()">Calcular</button>
+  <p id="resultado" style="text-align:center; font-size:15px; margin:0; min-height:20px;"></p>
+</div>
+
+<script>
+function calcular() {
+  const a = parseFloat(document.getElementById('num1').value);
+  const b = parseFloat(document.getElementById('num2').value);
+  const res = document.getElementById('resultado');
+  if (isNaN(a) || isNaN(b)) {
+    res.textContent = 'Por favor, preencha os dois campos!';
+  } else {
+    res.textContent = 'Soma: ' + (a + b);
+  }
+}
+</script>

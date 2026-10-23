@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gerenciador de Tarefas</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Inter,Segoe UI,sans-serif;
+  background:#0f1115;
+  color:#f5f5f5;
+}
+
+/* LAYOUT */
+
+.layout{
+  display:flex;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+  width:260px;
+  background:#151922;
+  border-right:1px solid #252b36;
+  padding:28px 18px;
+  display:flex;
+  flex-direction:column;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:700;
+  margin-bottom:30px;
+  color:#fff;
+}
+
+.sidebar h2{
+  font-size:13px;
+  font-weight:600;
+  color:#7f8797;
+  margin-bottom:12px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+.sidebar button{
+  width:100%;
+  background:#1c2230;
+  border:1px solid #2b3240;
+  color:#e8e8e8;
+  padding:14px 16px;
+  border-radius:14px;
+  font-size:14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+  margin-bottom:10px;
+  transition:.2s;
+}
+
+.sidebar button:hover{
+  background:#263041;
+  border-color:#5b8cff;
+  transform:translateX(3px);
+}
+
+/* CONTEÚDO */
+
+.content{
+  flex:1;
+  padding:32px;
+}
+
+h1{
+  font-size:32px;
+  font-weight:700;
+  margin-bottom:24px;
+}
+
+.card{
+  background:#181b22;
+  border:1px solid #262a33;
+  border-radius:20px;
+  padding:24px;
+  margin-bottom:20px;
+  box-shadow:0 4px 20px rgba(0,0,0,.25);
+}
+
+.card h2{
+  font-size:18px;
+  margin-bottom:18px;
+  color:#fff;
+}
+
+/* FORM */
+
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.form-grid input,
+.form-grid select{
+  width:100%;
+  padding:13px 14px;
+  border-radius:14px;
+  border:1px solid #2e3440;
+  background:#11141a;
+  color:#f5f5f5;
+  font-size:14px;
+  outline:none;
+  transition:.2s;
+}
+
+.form-grid input::placeholder{
+  color:#7e8695;
+}
+
+.form-grid input:focus,
+.form-grid select:focus{
+  border-color:#5b8cff;
+  box-shadow:0 0 0 4px rgba(91,140,255,.15);
+}
+
+.form-full{
+  grid-column:1 / -1;
+  display:flex;
+  justify-content:flex-end;
+}
+
+/* BOTÃO */
+
+.btn-primary{
+  background:linear-gradient(135deg,#5b8cff,#7b5cff);
+  color:white;
+  border:none;
+  border-radius:14px;
+  padding:12px 22px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+  opacity:.95;
+}
+
+/* TABELA */
+
+.table-container{
+  overflow:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+thead{
+  background:#11141a;
+}
+
+thead th{
+  text-align:left;
+  font-size:12px;
+  font-weight:600;
+  color:#8b93a7;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  padding:16px;
+  border-bottom:1px solid #262a33;
+}
+
+tbody tr{
+  border-bottom:1px solid #232831;
+  transition:.15s;
+}
+
+tbody tr:hover{
+  background:#1d222c;
+}
+
+tbody td{
+  padding:16px;
+  font-size:14px;
+}
+
+/* BADGES */
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+}
+
+.badge-urgente{
+  background:rgba(255,77,77,.15);
+  color:#ff6b6b;
+}
+
+.badge-pouco{
+  background:rgba(255,183,77,.15);
+  color:#ffb84d;
+}
+
+.badge-normal{
+  background:rgba(76,217,100,.15);
+  color:#67e480;
+}
+
+.badge-cat{
+  background:#232831;
+  color:#d6d6d6;
+  border:1px solid #343b47;
+}
+
+/* REMOVER */
+
+.btn-del{
+  background:#1f242d;
+  border:1px solid #313844;
+  color:#9da6b5;
+  border-radius:12px;
+  padding:7px 10px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn-del:hover{
+  background:rgba(255,77,77,.12);
+  border-color:#ff6b6b;
+  color:#ff7d7d;
+}
+
+/* EMPTY */
+
+.empty{
+  text-align:center;
+  padding:40px;
+  color:#7f8797;
+  font-size:14px;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+  .layout{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    width:100%;
+    border-right:none;
+    border-bottom:1px solid #252b36;
+  }
+
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      Agenda
+    </div>
+
+    <h2>Menu</h2>
+
+    <button onclick="carregarTarefas()">
+      <i class="ti ti-list"></i>
+      Todas as tarefas
+    </button>
+
+    <button onclick="verUrgentes()">
+      <i class="ti ti-flame"></i>
+      Urgentes
+    </button>
+
+  </aside>
+
+  <!-- CONTEÚDO -->
+
+  <main class="content">
+
+    <h1>Gerenciador de tarefas</h1>
+
+    <!-- FORM -->
+
+    <div class="card">
+
+      <h2>Nova tarefa</h2>
+
+      <div class="form-grid">
+
+        <input
+        type="text"
+        id="campo-nome"
+        placeholder="Nome da tarefa">
+
+        <input
+        type="text"
+        id="campo-data"
+        placeholder="dd/mm/aaaa">
+
+        <select id="campo-categoria">
+          <option>ESCOLA</option>
+          <option>TRABALHO</option>
+          <option>PESSOAL</option>
+          <option>OUTRO</option>
+        </select>
+
+        <select id="campo-prioridade">
+          <option value="1">1 — Urgente</option>
+          <option value="2">2 — Pouco urgente</option>
+          <option value="3">3 — Não urgente</option>
+        </select>
+
+        <div class="form-full">
+
+          <button
+          class="btn-primary"
+          onclick="adicionarTarefa()">
+
+            + Adicionar
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- TABELA -->
+
+    <div class="card table-container">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>Data</th>
+            <th>Tarefa</th>
+            <th>Status</th>
+            <th>Prioridade</th>
+            <th>Categoria</th>
+            <th></th>
+          </tr>
+
+        </thead>
+
+        <tbody id="corpo-tabela">
+
+          <tr>
+            <td colspan="6" class="empty">
+              Nenhuma tarefa encontrada.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+
+function badgePrioridade(p){
+
+  if(p === "1" || p === 1){
+    return `
+    <span class="badge badge-urgente">
+      Urgente
+    </span>`;
+  }
+
+  if(p === "2" || p === 2){
+    return `
+    <span class="badge badge-pouco">
+      Pouco urgente
+    </span>`;
+  }
+
+  return `
+  <span class="badge badge-normal">
+    Não urgente
+  </span>`;
+}
+
+function renderLinhas(lista){
+
+  const tbody =
+  document.getElementById("corpo-tabela");
+
+  if(!lista.length){
+
+    tbody.innerHTML = `
+    <tr>
+      <td colspan="6" class="empty">
+        Nenhuma tarefa encontrada.
+      </td>
+    </tr>`;
+
+    return;
+  }
+
+  tbody.innerHTML = lista.map(t => `
+
+    <tr>
+
+      <td>${t.Data}</td>
+
+      <td style="font-weight:600">
+        ${t.Tarefa}
+      </td>
+
+      <td>${t.Status || "—"}</td>
+
+      <td>
+        ${badgePrioridade(t.Prioridade)}
+      </td>
+
+      <td>
+        <span class="badge badge-cat">
+          ${t.Categoria}
+        </span>
+      </td>
+
+      <td>
+
+        <button
+        class="btn-del"
+        onclick="remover('${t.Tarefa}')">
+
+          <i class="ti ti-trash"></i>
+
+        </button>
+
+      </td>
+
+    </tr>
+
+  `).join("");
+}
+
+async function carregarTarefas(){
+
+  try{
+
+    const r =
+    await fetch("/tarefas");
+
+    renderLinhas(await r.json());
+
+  }catch{
+
+    renderLinhas([]);
+
+  }
+
+}
+
+async function adicionarTarefa(){
+
+  const payload = {
+
+    nome:
+    document.getElementById("campo-nome").value,
+
+    data:
+    document.getElementById("campo-data").value,
+
+    prioridade:
+    document.getElementById("campo-prioridade").value,
+
+    categoria:
+    document.getElementById("campo-categoria").value,
+
+  };
+
+  try{
+
+    const r = await fetch("/tarefas",{
+
+      method:"POST",
+
+      headers:{
+        "Content-Type":"application/json"
+      },
+
+      body:JSON.stringify(payload)
+
+    });
+
+    const res = await r.json();
+
+    if(res.ok){
+
+      carregarTarefas();
+
+    }else{
+
+      alert("Erro: " + res.erro);
+
+    }
+
+  }catch{
+
+    alert("Não foi possível conectar ao servidor.");
+
+  }
+
+}
+
+async function remover(nome){
+
+  try{
+
+    await fetch(
+
+      `/tarefas/${encodeURIComponent(nome)}`,
+
+      { method:"DELETE" }
+
+    );
+
+    carregarTarefas();
+
+  }catch{
+
+    alert("Erro ao remover.");
+
+  }
+
+}
+
+async function verUrgentes(){
+
+  try{
+
+    const r =
+    await fetch("/tarefas/urgentes");
+
+    renderLinhas(await r.json());
+
+  }catch{
+
+    renderLinhas([]);
+
+  }
+
+}
+
+carregarTarefas();
+
+</script>
+
+</body>
+</html>

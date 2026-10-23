@@ -1,0 +1,4 @@
+arroz: 6.7
+feijão: 8.0
+ovo: 3.0
+carne: 13.0

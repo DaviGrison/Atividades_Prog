@@ -1,0 +1,4 @@
+Ana Silva,Mouse Sem Fio,2,80.00
+Carlos Souza,Teclado MecÃ¢nico,1,250.00
+Beatriz Santos,Monitor 24,1,1200.00
+Ana Silva,Headset Gamer,1,350.00

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício</title>
+</head>
+<body class="body">
+    <h1>Título</h1>
+    <p>Subtítulo</p>
+    <p id="texto">Texto original</p>
+    <button class="button" onclick="alterarTexto()">Clique aqui</button>
+</body>
+</html>
+
+
+<style>
+.button{
+    color: white;
+    background-color: blue;
+}
+.body{
+    background-color: rgb(214, 42, 42);
+}
+</style>
+
+<script>
+function alterarTexto(){
+    document.getElementById("texto").innerHTML = "Texto alterado";
+}
+</script>
